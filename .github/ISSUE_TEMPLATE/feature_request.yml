@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an idea or a new rule.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the RTL problem or the missing step in your workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: For a new CSS rule, include a short example of the CSS that should be flagged and the fix you would suggest.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

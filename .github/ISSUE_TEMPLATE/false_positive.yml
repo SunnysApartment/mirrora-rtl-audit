@@ -1,0 +1,39 @@
+name: False positive
+description: RTL Doctor flagged CSS that is actually fine in RTL.
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping us flag fewer things that are fine. The smaller the snippet, the faster we can fix it.
+  - type: textarea
+    id: css-snippet
+    attributes:
+      label: CSS snippet
+      description: The smallest CSS that still gets flagged. One or two rules is ideal.
+      render: css
+    validations:
+      required: true
+  - type: textarea
+    id: reported
+    attributes:
+      label: What RTL Doctor reported
+      description: The rule, severity and suggested fix shown in the report.
+    validations:
+      required: true
+  - type: textarea
+    id: why-wrong
+    attributes:
+      label: Why it is wrong
+      description: Why this CSS works correctly in RTL.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Theme or plugin it came from
+      description: Name and version, if you know them.
+  - type: input
+    id: rtld-version
+    attributes:
+      label: RTL Doctor version

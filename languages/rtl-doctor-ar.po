@@ -1,0 +1,495 @@
+# Arabic translation for RTL Doctor.
+# This file is distributed under the same license as the RTL Doctor plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: RTL Doctor 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rtl-doctor\n"
+"POT-Creation-Date: 2026-11-15T05:41:17+00:00\n"
+"PO-Revision-Date: 2026-11-15 00:00+0000\n"
+"Last-Translator: RTL Doctor contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Domain: rtl-doctor\n"
+
+#. Plugin Name of the plugin
+#: rtl-doctor.php includes/class-rtld-admin.php:60
+#: includes/class-rtld-admin.php:61 includes/class-rtld-admin.php:176
+#: includes/class-rtld-overlay.php:107 assets/js/overlay.js:392
+msgid "RTL Doctor"
+msgstr "RTL Doctor"
+
+#. Plugin URI of the plugin
+#: rtl-doctor.php
+msgid "https://github.com/SunnysApartment/rtl-doctor"
+msgstr ""
+
+#. Description of the plugin
+#: rtl-doctor.php
+msgid ""
+"Finds right-to-left layout bugs. Scans your theme and plugins for physical "
+"left/right CSS, suggests logical-property fixes, and audits live pages for "
+"bidi, font and icon problems."
+msgstr ""
+"يكتشف أخطاء التخطيط في الاتجاه من اليمين إلى اليسار. يفحص القالب والإضافات "
+"بحثًا عن CSS يعتمد على الاتجاهين الفيزيائيين left/right، ويقترح إصلاحات "
+"بالخصائص المنطقية، ويدقّق صفحات الموقع الحية بحثًا عن مشكلات النص ثنائي "
+"الاتجاه والخطوط والأيقونات."
+
+#. Author of the plugin
+#: rtl-doctor.php
+msgid "Khaled Omar"
+msgstr ""
+
+#. Author URI of the plugin
+#: rtl-doctor.php
+msgid "https://sunnysapartment.com"
+msgstr ""
+
+#: includes/class-rtld-admin.php:76
+msgid "Run scan"
+msgstr "تشغيل الفحص"
+
+#: includes/class-rtld-admin.php:100 includes/class-rtld-overlay.php:68
+msgid "Sorry, you are not allowed to do that."
+msgstr "عذرًا، غير مسموح لك بالقيام بذلك."
+
+#: includes/class-rtld-admin.php:129
+msgid "Physical left/right offset. In RTL the element sits on the wrong side."
+msgstr "إزاحة فيزيائية (left/right). في RTL يظهر العنصر في الجهة الخاطئة."
+
+#: includes/class-rtld-admin.php:130
+msgid "Physical margin/padding. Spacing ends up on the wrong side in RTL."
+msgstr ""
+"هامش أو حشوة فيزيائية (margin/padding). تظهر المسافة في الجهة الخاطئة في RTL."
+
+#: includes/class-rtld-admin.php:131
+msgid ""
+"Physical border side. The accent border appears on the wrong side in RTL."
+msgstr "حدّ على جهة فيزيائية. يظهر الحدّ المميِّز في الجهة الخاطئة في RTL."
+
+#: includes/class-rtld-admin.php:132
+msgid "Physical corner radius. Rounded corners do not mirror in RTL."
+msgstr "تدوير زوايا فيزيائي. لا تنعكس الزوايا المستديرة في RTL."
+
+#: includes/class-rtld-admin.php:133
+msgid "Physical scroll margin/padding."
+msgstr "هامش أو حشوة تمرير فيزيائية (scroll margin/padding)."
+
+#: includes/class-rtld-admin.php:134
+msgid "Physical text alignment. RTL text will be aligned to the wrong edge."
+msgstr "محاذاة نص فيزيائية. سيُحاذى نص RTL إلى الحافة الخاطئة."
+
+#: includes/class-rtld-admin.php:135
+msgid "Physical float. The element floats to the wrong side in RTL."
+msgstr "تعويم فيزيائي (float). ينتقل العنصر إلى الجهة الخاطئة في RTL."
+
+#: includes/class-rtld-admin.php:136
+msgid "Physical clear."
+msgstr "خاصية clear فيزيائية."
+
+#: includes/class-rtld-admin.php:137
+msgid ""
+"Hard-coded LTR direction. Fine for code and LTR-only fields, otherwise set "
+"dir in HTML."
+msgstr ""
+"اتجاه LTR ثابت. مقبول لمقاطع الشيفرة والحقول ذات الاتجاه LTR فقط، وفي غير "
+"ذلك اضبط السمة dir في HTML."
+
+#: includes/class-rtld-admin.php:138
+msgid "Shorthand with different left and right values. Does not mirror in RTL."
+msgstr "خاصية مختصرة بقيم مختلفة لليسار واليمين. لا تنعكس في RTL."
+
+#: includes/class-rtld-admin.php:139
+msgid "Asymmetric border-radius. Corners do not mirror in RTL."
+msgstr "قيمة border-radius غير متماثلة. لا تنعكس الزوايا في RTL."
+
+#: includes/class-rtld-admin.php:140
+msgid "Horizontal gradient direction. Needs an RTL override."
+msgstr "اتجاه تدرّج أفقي. يحتاج إلى قاعدة مخصّصة لـ RTL."
+
+#: includes/class-rtld-admin.php:141
+msgid ""
+"left/right position keyword. No logical equivalent, so add an RTL override."
+msgstr ""
+"كلمة موضع left/right. لا يوجد لها مكافئ منطقي، لذا أضف قاعدة مخصّصة لـ RTL."
+
+#: includes/class-rtld-admin.php:155 includes/class-rtld-admin.php:223
+#: includes/class-rtld-admin.php:297
+msgid "High"
+msgstr "عالية"
+
+#: includes/class-rtld-admin.php:156 includes/class-rtld-admin.php:224
+#: includes/class-rtld-admin.php:298
+msgid "Medium"
+msgstr "متوسطة"
+
+#: includes/class-rtld-admin.php:157 includes/class-rtld-admin.php:225
+#: includes/class-rtld-admin.php:299
+msgid "Low"
+msgstr "منخفضة"
+
+#: includes/class-rtld-admin.php:178
+msgid ""
+"Finds CSS in your active theme and plugins that assumes a left-to-right "
+"layout, and suggests the logical-property fix. Use the page audit to check "
+"live pages for mixed-direction text, unmirrored icons and Arabic font "
+"problems."
+msgstr ""
+"يعثر على CSS في القالب والإضافات النشطة يفترض تخطيطًا من اليسار إلى اليمين، "
+"ويقترح الإصلاح بالخصائص المنطقية. استخدم تدقيق الصفحة للتحقق من صفحات الموقع "
+"الحية بحثًا عن النصوص مختلطة الاتجاه والأيقونات غير المعكوسة ومشكلات الخطوط "
+"العربية."
+
+#: includes/class-rtld-admin.php:182
+msgid "Scan complete."
+msgstr "اكتمل الفحص."
+
+#: includes/class-rtld-admin.php:189
+msgid "Scan again"
+msgstr "إعادة الفحص"
+
+#: includes/class-rtld-admin.php:189
+msgid "Scan theme and plugins"
+msgstr "فحص القالب والإضافات"
+
+#: includes/class-rtld-admin.php:191
+msgid "Audit the homepage"
+msgstr "تدقيق الصفحة الرئيسية"
+
+#: includes/class-rtld-admin.php:194 includes/class-rtld-overlay.php:124
+msgid "Turn off RTL preview"
+msgstr "إيقاف معاينة RTL"
+
+#: includes/class-rtld-admin.php:196
+msgid "Audit the homepage in RTL preview"
+msgstr "تدقيق الصفحة الرئيسية في معاينة RTL"
+
+#: includes/class-rtld-admin.php:202
+msgid "No scan yet. Run your first scan above."
+msgstr "لم يُجرَ أي فحص بعد. شغّل أول فحص من الأعلى."
+
+#: includes/class-rtld-admin.php:222
+msgid "Issues to fix"
+msgstr "مشكلات تحتاج إلى إصلاح"
+
+#: includes/class-rtld-admin.php:226
+msgid "Covered by an RTL stylesheet"
+msgstr "معالَجة في ورقة أنماط RTL"
+
+#. translators: 1: number of CSS files, 2: date and time.
+#: includes/class-rtld-admin.php:233
+#, php-format
+msgid "%1$s stylesheet scanned on %2$s."
+msgid_plural "%1$s stylesheets scanned on %2$s."
+msgstr[0] "لم تُفحص أي ورقة أنماط في %2$s."
+msgstr[1] "تم فحص ورقة أنماط واحدة في %2$s."
+msgstr[2] "تم فحص ورقتَي أنماط في %2$s."
+msgstr[3] "تم فحص %1$s أوراق أنماط في %2$s."
+msgstr[4] "تم فحص %1$s ورقة أنماط في %2$s."
+msgstr[5] "تم فحص %1$s ورقة أنماط في %2$s."
+
+#. translators: %s: number of files.
+#: includes/class-rtld-admin.php:241
+#, php-format
+msgid "%s file skipped (too large or unreadable)."
+msgid_plural "%s files skipped (too large or unreadable)."
+msgstr[0] "لم يُتخطَّ أي ملف."
+msgstr[1] "تم تخطي ملف واحد لكبر حجمه أو تعذّر قراءته."
+msgstr[2] "تم تخطي ملفين لكبر حجمهما أو تعذّر قراءتهما."
+msgstr[3] "تم تخطي %s ملفات لكبر حجمها أو تعذّر قراءتها."
+msgstr[4] "تم تخطي %s ملفًا لكبر حجمها أو تعذّر قراءتها."
+msgstr[5] "تم تخطي %s ملف لكبر حجمها أو تعذّر قراءتها."
+
+#: includes/class-rtld-admin.php:248
+msgid ""
+"The scan hit its limits, so results are partial. The highest-severity "
+"findings are shown first."
+msgstr ""
+"بلغ الفحص حدوده القصوى، لذا النتائج جزئية. تُعرض الملاحظات الأعلى خطورة أولًا."
+
+#: includes/class-rtld-admin.php:268
+msgid "No stylesheets could be scanned, so there is nothing to report yet."
+msgstr "تعذّر فحص أي ورقة أنماط، لذا لا يوجد ما يُعرض في التقرير بعد."
+
+#: includes/class-rtld-admin.php:272
+msgid ""
+"No physical-direction CSS found. Your active theme and plugins look RTL-"
+"ready."
+msgstr ""
+"لم يُعثر على CSS يعتمد على الاتجاهات الفيزيائية. يبدو أن القالب والإضافات "
+"النشطة جاهزة لـ RTL."
+
+#. translators: %s: number of findings.
+#: includes/class-rtld-admin.php:286
+#, php-format
+msgid ""
+"Nothing to fix. %s finding is already covered by an RTL stylesheet. Tick the "
+"box below to see it."
+msgid_plural ""
+"Nothing to fix. %s findings are already covered by RTL stylesheets. Tick the "
+"box below to see them."
+msgstr[0] ""
+"لا يوجد ما يحتاج إلى إصلاح، ولا توجد ملاحظات معالَجة في أوراق أنماط RTL."
+msgstr[1] ""
+"لا يوجد ما يحتاج إلى إصلاح. هناك ملاحظة واحدة معالَجة مسبقًا في ورقة أنماط "
+"RTL. حدّد المربع أدناه لعرضها."
+msgstr[2] ""
+"لا يوجد ما يحتاج إلى إصلاح. هناك ملاحظتان معالَجتان مسبقًا في أوراق أنماط RTL. "
+"حدّد المربع أدناه لعرضهما."
+msgstr[3] ""
+"لا يوجد ما يحتاج إلى إصلاح. هناك %s ملاحظات معالَجة مسبقًا في أوراق أنماط RTL. "
+"حدّد المربع أدناه لعرضها."
+msgstr[4] ""
+"لا يوجد ما يحتاج إلى إصلاح. هناك %s ملاحظة معالَجة مسبقًا في أوراق أنماط RTL. "
+"حدّد المربع أدناه لعرضها."
+msgstr[5] ""
+"لا يوجد ما يحتاج إلى إصلاح. هناك %s ملاحظة معالَجة مسبقًا في أوراق أنماط RTL. "
+"حدّد المربع أدناه لعرضها."
+
+#: includes/class-rtld-admin.php:294 includes/class-rtld-admin.php:331
+msgid "Severity"
+msgstr "الخطورة"
+
+#: includes/class-rtld-admin.php:296
+msgid "All severities"
+msgstr "كل مستويات الخطورة"
+
+#: includes/class-rtld-admin.php:303
+msgid "Source"
+msgstr "المصدر"
+
+#: includes/class-rtld-admin.php:305
+msgid "All themes and plugins"
+msgstr "كل القوالب والإضافات"
+
+#. translators: 1: theme or plugin name, 2: number of findings.
+#: includes/class-rtld-admin.php:310
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: includes/class-rtld-admin.php:317
+msgid "Search"
+msgstr "بحث"
+
+#: includes/class-rtld-admin.php:318
+msgid "Filter by file, selector or property"
+msgstr "تصفية حسب الملف أو المحدِّد أو الخاصية"
+
+#: includes/class-rtld-admin.php:322
+msgid "Show findings covered by an RTL stylesheet"
+msgstr "عرض الملاحظات المعالَجة في ورقة أنماط RTL"
+
+#: includes/class-rtld-admin.php:324
+msgid "Export CSV"
+msgstr "تصدير CSV"
+
+#: includes/class-rtld-admin.php:332
+msgid "Location"
+msgstr "الموضع"
+
+#: includes/class-rtld-admin.php:333
+msgid "Selector"
+msgstr "المحدِّد"
+
+#: includes/class-rtld-admin.php:334
+msgid "Found"
+msgstr "المرصود"
+
+#: includes/class-rtld-admin.php:335
+msgid "Suggested fix"
+msgstr "الإصلاح المقترح"
+
+#: includes/class-rtld-admin.php:361
+msgid "Covered"
+msgstr "معالَجة"
+
+#: includes/class-rtld-admin.php:375
+msgid "Copy"
+msgstr "نسخ"
+
+#: includes/class-rtld-overlay.php:107
+msgctxt "admin bar badge"
+msgid "RTL"
+msgstr "RTL"
+
+#: includes/class-rtld-overlay.php:115
+msgid "Hide page audit"
+msgstr "إخفاء تدقيق الصفحة"
+
+#: includes/class-rtld-overlay.php:115
+msgid "Audit this page"
+msgstr "تدقيق هذه الصفحة"
+
+#: includes/class-rtld-overlay.php:124
+msgid "Preview site in RTL"
+msgstr "معاينة RTL للموقع"
+
+#: includes/class-rtld-overlay.php:133 assets/js/overlay.js:422
+msgid "CSS scan report"
+msgstr "تقرير فحص CSS"
+
+#: assets/js/overlay.js:48
+msgid "Physical text alignment"
+msgstr "محاذاة نص فيزيائية"
+
+#: assets/js/overlay.js:49
+msgid "RTL text is aligned with text-align: left. Use text-align: start."
+msgstr "نص RTL محاذى باستخدام text-align: left. استخدم text-align: start."
+
+#: assets/js/overlay.js:53
+msgid "Letter-spacing on Arabic text"
+msgstr "تباعد أحرف على نص عربي"
+
+#: assets/js/overlay.js:54
+msgid ""
+"Letter-spacing breaks the joins between Arabic letters. Set letter-spacing: "
+"0 for Arabic."
+msgstr ""
+"تباعد الأحرف (letter-spacing) يقطع اتصال الحروف العربية. اضبط letter-"
+"spacing: 0 للنص العربي."
+
+#: assets/js/overlay.js:58
+msgid "Punctuation on the wrong side"
+msgstr "علامات ترقيم في الجهة الخاطئة"
+
+#: assets/js/overlay.js:59
+msgid ""
+"Latin text or a number inside RTL content starts or ends with punctuation "
+"(+, ., !), which displays on the wrong side. Add dir=\"ltr\" or wrap it in "
+"<bdi>."
+msgstr ""
+"نص لاتيني أو رقم داخل محتوى RTL يبدأ أو ينتهي بعلامة ترقيم (مثل + أو . "
+"أو !)، فتظهر في الجهة الخاطئة. أضف dir=\"ltr\" أو ضعه داخل <bdi>."
+
+#: assets/js/overlay.js:63
+msgid "LTR field shown right-to-left"
+msgstr "حقل LTR معروض من اليمين إلى اليسار"
+
+#: assets/js/overlay.js:64
+msgid ""
+"Email, URL, phone and number fields should have dir=\"ltr\" so what people "
+"type displays correctly."
+msgstr ""
+"يجب أن تحمل حقول البريد الإلكتروني والروابط والهاتف والأرقام السمة "
+"dir=\"ltr\" ليظهر ما يكتبه المستخدمون بشكل صحيح."
+
+#: assets/js/overlay.js:68
+msgid "Directional icon not mirrored"
+msgstr "أيقونة اتجاهية غير معكوسة"
+
+#: assets/js/overlay.js:69
+msgid ""
+"This arrow or chevron likely points the wrong way in RTL. Mirror it with "
+"[dir=\"rtl\"] … { transform: scaleX(-1); } or swap the icon."
+msgstr ""
+"يُرجَّح أن هذا السهم أو رمز الزاوية (chevron) يشير إلى الاتجاه الخاطئ في RTL. "
+"اعكسه باستخدام [dir=\"rtl\"] … { transform: scaleX(-1); } أو استبدل الأيقونة."
+
+#: assets/js/overlay.js:73
+msgid "Mixed-direction text"
+msgstr "نص مختلط الاتجاه"
+
+#: assets/js/overlay.js:74
+msgid ""
+"Arabic and Latin text are mixed next to punctuation, so the order can "
+"scramble. Wrap the Latin part in <bdi>."
+msgstr ""
+"يختلط النص العربي واللاتيني بجوار علامات الترقيم، لذا قد يضطرب ترتيب العرض. "
+"ضع الجزء اللاتيني داخل <bdi>."
+
+#: assets/js/overlay.js:78
+msgid "Arabic text uses a fallback font"
+msgstr "النص العربي يستخدم خطًا بديلًا"
+
+#: assets/js/overlay.js:79
+msgid ""
+"The font stack starts with a Latin-only font and has no Arabic font, so "
+"Arabic renders in the system default."
+msgstr ""
+"تبدأ قائمة الخطوط (font stack) بخط لاتيني فقط ولا تتضمن خطًا عربيًا، لذا يُعرض "
+"النص العربي بخط النظام الافتراضي."
+
+#: assets/js/overlay.js:83
+msgid "Mixed digit systems"
+msgstr "أنظمة أرقام مختلطة"
+
+#: assets/js/overlay.js:84
+msgid "Western (123) and Arabic-Indic (١٢٣) digits are mixed in the same text."
+msgstr "الأرقام الغربية (123) والأرقام الهندية (١٢٣) مختلطة في النص نفسه."
+
+#: assets/js/overlay.js:332
+msgid "RTL preview (forced for you only)"
+msgstr "معاينة RTL (مفعّلة لك وحدك)"
+
+#: assets/js/overlay.js:332
+msgid "Page direction: RTL"
+msgstr "اتجاه الصفحة: RTL"
+
+#: assets/js/overlay.js:333
+msgid ""
+"Page direction: LTR. Turn on “Preview site in RTL” in the admin bar for a "
+"full audit."
+msgstr ""
+"اتجاه الصفحة: LTR. فعّل «معاينة RTL للموقع» من شريط الأدوات لإجراء تدقيق كامل."
+
+#. translators: 1: count of Arabic text blocks with Western digits, 2: count with Arabic-Indic digits.
+#: assets/js/overlay.js:377
+msgid ""
+"Digits in Arabic text: %1$d with Western (123), %2$d with Arabic-Indic (١٢٣)."
+msgstr ""
+"الأرقام في النص العربي: %1$d بأرقام غربية (123)، و%2$d بأرقام هندية (١٢٣)."
+
+#: assets/js/overlay.js:383
+msgid "No RTL issues found on this page."
+msgstr "لم يُعثر على مشكلات RTL في هذه الصفحة."
+
+#: assets/js/overlay.js:389
+msgid "RTL Doctor page audit"
+msgstr "تدقيق الصفحة من RTL Doctor"
+
+#. translators: %d: number of issues.
+#: assets/js/overlay.js:396
+msgid "%d issue"
+msgid_plural "%d issues"
+msgstr[0] "لا توجد مشكلات"
+msgstr[1] "مشكلة واحدة"
+msgstr[2] "مشكلتان"
+msgstr[3] "%d مشكلات"
+msgstr[4] "%d مشكلة"
+msgstr[5] "%d مشكلة"
+
+#: assets/js/overlay.js:402
+msgid "Collapse"
+msgstr "طيّ"
+
+#. translators: %d: maximum number of issues listed for each type of issue.
+#: assets/js/overlay.js:416
+msgid "Showing the first %d issues of each type."
+msgstr "تُعرض أول %d مشكلة من كل نوع."
+
+#: assets/js/overlay.js:421
+msgid "Re-run audit"
+msgstr "إعادة التدقيق"
+
+#: assets/js/overlay.js:423
+msgid "Turn off"
+msgstr "إيقاف"
+
+#. translators: 1: rows shown, 2: total rows.
+#: assets/js/report.js:38
+msgid "Showing %1$d of %2$d"
+msgstr "عرض %1$d من %2$d"
+
+#: assets/js/report.js:51
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: assets/js/report.js:51
+msgid "Copy failed"
+msgstr "تعذّر النسخ"

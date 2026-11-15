@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>RTL Doctor overlay fixture</title>
+<link rel="stylesheet" href="../../assets/css/overlay.css">
+<style>
+	body { font-family: Tahoma, sans-serif; padding: 40px; }
+	.left-aligned { text-align: left; }
+	.spaced { letter-spacing: 2px; }
+	.latin-font { font-family: "Poppins", sans-serif; }
+	.mirrored { transform: scaleX(-1); }
+</style>
+</head>
+<body>
+	<!-- Each block has a data-expect naming the check that must fire (or "none"). -->
+	<p class="left-aligned" data-expect="text-align">هذا نص عربي محاذى لليسار بالخطأ</p>
+	<h2 class="spaced" data-expect="letter-spacing">عنوان بتباعد أحرف</h2>
+	<span data-expect="punctuation">+966 50 123 4567</span>
+	<p><input type="email" name="email" data-expect="input-dir"></p>
+	<p><input type="email" dir="ltr" data-expect="none"></p>
+	<i class="fa fa-arrow-right" data-expect="icon">→</i>
+	<i class="fa fa-arrow-right mirrored" data-expect="none">→</i>
+	<p class="latin-font" data-expect="font">نص عربي بخط لاتيني فقط</p>
+	<p data-expect="digits">السعر 100 ريال أو ١٠٠ ريال</p>
+	<p data-expect="mixed-bidi">استخدم WordPress (الإصدار 6) الآن</p>
+	<p data-expect="none">فقرة عربية سليمة تماماً</p>
+	<p dir="ltr" data-expect="none">Plain English paragraph.</p>
+	<!-- False-positive guards. -->
+	<span data-expect="none">100%</span>
+	<span data-expect="none">$100</span>
+	<span data-expect="none">(abc)</span>
+	<p data-expect="none">الوزن 2.5 kg فقط</p>
+	<img alt="Our forward-looking team" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="10" height="10" data-expect="none">
+
+	<script>
+		window.rtldOverlay = { isRtl: true, forcedRtl: false, reportUrl: '#report', closeUrl: '#close' };
+	</script>
+	<script src="../../assets/js/overlay.js"></script>
+</body>
+</html>

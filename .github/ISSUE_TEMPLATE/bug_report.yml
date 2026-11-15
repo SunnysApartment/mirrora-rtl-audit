@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in RTL Doctor does not work as expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to Tools > RTL Doctor
+        2. Click Scan
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: rtld-version
+    attributes:
+      label: RTL Doctor version
+    validations:
+      required: true
+  - type: input
+    id: wp-version
+    attributes:
+      label: WordPress version
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+  - type: input
+    id: locale
+    attributes:
+      label: Site and admin language
+      description: For example English (US), Arabic.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or screenshots
+      description: PHP errors, browser console messages, or screenshots. Remove anything private.
