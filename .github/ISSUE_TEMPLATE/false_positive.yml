@@ -1,5 +1,5 @@
 name: False positive
-description: RTL Doctor flagged CSS that is actually fine in RTL.
+description: Mirrora RTL Audit flagged CSS that is actually fine in RTL.
 labels: ["false positive"]
 body:
   - type: markdown
@@ -17,7 +17,7 @@ body:
   - type: textarea
     id: reported
     attributes:
-      label: What RTL Doctor reported
+      label: What Mirrora RTL Audit reported
       description: The rule, severity and suggested fix shown in the report.
     validations:
       required: true
@@ -36,4 +36,4 @@ body:
   - type: input
     id: rtld-version
     attributes:
-      label: RTL Doctor version
+      label: Mirrora RTL Audit version

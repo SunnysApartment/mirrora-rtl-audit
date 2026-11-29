@@ -1,5 +1,5 @@
 /**
- * RTL Doctor – report screen: filters, copy buttons, CSV export.
+ * Mirrora RTL Audit – report screen: filters, copy buttons, CSV export.
  */
 ( function () {
 	'use strict';
@@ -35,7 +35,7 @@
 			shown += visible ? 1 : 0;
 		} );
 		/* translators: 1: rows shown, 2: total rows. */
-		count.textContent = sprintf( __( 'Showing %1$d of %2$d', 'rtl-doctor' ), shown, rows.length );
+		count.textContent = sprintf( __( 'Showing %1$d of %2$d', 'mirrora-rtl-audit' ), shown, rows.length );
 	}
 
 	let t = 0;
@@ -48,7 +48,7 @@
 
 	function copied( btn, ok ) {
 		btn.dataset.label = btn.dataset.label || btn.textContent;
-		btn.textContent = ok ? __( 'Copied', 'rtl-doctor' ) : __( 'Copy failed', 'rtl-doctor' );
+		btn.textContent = ok ? __( 'Copied', 'mirrora-rtl-audit' ) : __( 'Copy failed', 'mirrora-rtl-audit' );
 		window.clearTimeout( btn.rtldTimer );
 		btn.rtldTimer = window.setTimeout( () => {
 			btn.textContent = btn.dataset.label;
@@ -108,7 +108,7 @@
 		const url = URL.createObjectURL( blob );
 		const a = document.createElement( 'a' );
 		a.href = url;
-		a.download = 'rtl-doctor-report.csv';
+		a.download = 'mirrora-rtl-audit-report.csv';
 		document.body.appendChild( a );
 		a.click();
 		a.remove();

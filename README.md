@@ -1,4 +1,4 @@
-# RTL Doctor
+# Mirrora RTL Audit
 
 Finds right-to-left layout bugs in WordPress themes and plugins and shows you the exact CSS fix.
 
@@ -9,7 +9,7 @@ Finds right-to-left layout bugs in WordPress themes and plugins and shows you th
 
 ## Why it exists
 
-Arabic, Persian and Urdu sites read right to left. Most RTL bugs come from CSS written with physical directions (`left`, `right`, `margin-left`, `float: left`) that stay fixed when the page direction flips. CSS logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`) follow the writing direction instead, so one rule works in both LTR and RTL. RTL Doctor finds the physical rules in your theme and plugins and tells you the logical replacement.
+Arabic, Persian and Urdu sites read right to left. Most RTL bugs come from CSS written with physical directions (`left`, `right`, `margin-left`, `float: left`) that stay fixed when the page direction flips. CSS logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`) follow the writing direction instead, so one rule works in both LTR and RTL. Mirrora RTL Audit finds the physical rules in your theme and plugins and tells you the logical replacement.
 
 ## Screenshots
 
@@ -19,9 +19,9 @@ Arabic, Persian and Urdu sites read right to left. Most RTL bugs come from CSS w
 
 ## Features
 
-**CSS scan** (Tools → RTL Doctor). Reads the `.css` files of the active theme (and parent theme) and active plugins. Each finding shows the file, line, selector, severity and a copy-ready fix. Findings are marked "covered" when WordPress will load an RTL companion stylesheet for that file (`rtl.css`, `*-rtl.css`, `*-rtl.min.css`). You can filter by severity, source or text, and export to CSV.
+**CSS scan** (Tools → Mirrora RTL Audit). Reads the `.css` files of the active theme (and parent theme) and active plugins. Each finding shows the file, line, selector, severity and a copy-ready fix. Findings are marked "covered" when WordPress will load an RTL companion stylesheet for that file (`rtl.css`, `*-rtl.css`, `*-rtl.min.css`). You can filter by severity, source or text, and export to CSV.
 
-**Page audit** (front-end admin bar → RTL Doctor → Audit this page). A JavaScript overlay, visible only to you, that highlights live problems on the rendered page. It runs eight checks:
+**Page audit** (front-end admin bar → Mirrora RTL Audit → Audit this page). A JavaScript overlay, visible only to you, that highlights live problems on the rendered page. It runs eight checks:
 
 1. Physical text alignment: RTL text aligned with `text-align: left`.
 2. Letter-spacing on Arabic text, which breaks the joins between letters.
@@ -69,20 +69,20 @@ Other rule ids: `border`, `radius`, `scroll`, `clear`, `direction`.
 
 ## Installation
 
-RTL Doctor is not on wordpress.org yet. Either:
+Mirrora RTL Audit is not on wordpress.org yet. Either:
 
 - Download the release zip from the GitHub Releases page and upload it at Plugins → Add New → Upload Plugin, or
-- Build the zip yourself: `bash bin/build-zip.sh` writes `dist/rtl-doctor-<version>.zip`.
+- Build the zip yourself: `bash bin/build-zip.sh` writes `dist/mirrora-rtl-audit.zip`.
 
 Requires WordPress 6.3+ and PHP 7.4+.
 
 ## Usage
 
-1. Activate the plugin and go to Tools → RTL Doctor. Click "Scan theme and plugins".
+1. Activate the plugin and go to Tools → Mirrora RTL Audit. Click "Scan theme and plugins".
 2. Review the findings, apply the suggested fixes in your theme or child theme, and scan again.
 3. On the front end, use the admin bar menu: "Preview site in RTL" if the site is LTR, then "Audit this page" to see live issues.
 
-RTL Doctor never edits your files. You apply the fixes yourself.
+Mirrora RTL Audit never edits your files. You apply the fixes yourself.
 
 ## For developers
 
@@ -129,7 +129,7 @@ CI runs lint, the rules tests on PHP 7.4 to 8.4, and the overlay test.
 ### Project layout
 
 ```
-rtl-doctor.php                   bootstrap, capability filter
+mirrora-rtl-audit.php                   bootstrap, capability filter
 includes/class-rtld-rules.php    pure-PHP CSS analyzer (no WordPress calls)
 includes/class-rtld-scanner.php  sources, file listing, RTL companion detection, report storage
 includes/class-rtld-admin.php    Tools page and report
@@ -153,7 +153,7 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 Planned, not implemented:
 
-- A WP-CLI command (`wp rtl-doctor scan`).
+- A WP-CLI command (`wp mirrora-rtl-audit scan`).
 - Batched scanning with progress for very large sites.
 - Scanning `theme.json`, block templates and inline `style=""` attributes.
 - A Site Health "RTL readiness" test.

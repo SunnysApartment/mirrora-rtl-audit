@@ -1,5 +1,5 @@
 {
-	"name": "sunnysapartment/rtl-doctor",
+	"name": "sunnysapartment/mirrora-rtl-audit",
 	"description": "Finds right-to-left layout bugs in WordPress themes and plugins.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

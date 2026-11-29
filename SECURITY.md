@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release of RTL Doctor receives security fixes. Please update before reporting, and say which version you tested.
+Only the latest release of Mirrora RTL Audit receives security fixes. Please update before reporting, and say which version you tested.
 
 ## Reporting a vulnerability
 
@@ -14,7 +14,7 @@ Please do not open a public issue for a security problem. Report it privately th
 
 ## What to include
 
-- The RTL Doctor version, WordPress version and PHP version.
+- The Mirrora RTL Audit version, WordPress version and PHP version.
 - A description of the problem and who it affects (which user role, what they can do).
 - Steps to reproduce, or a proof of concept.
 - The impact you expect, and a suggested fix if you have one.

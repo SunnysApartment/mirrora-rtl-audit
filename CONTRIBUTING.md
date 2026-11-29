@@ -1,14 +1,14 @@
-# Contributing to RTL Doctor
+# Contributing to Mirrora RTL Audit
 
-Thanks for helping. RTL Doctor finds right-to-left (Arabic, Persian, Urdu) layout bugs in WordPress themes and plugins. Bug reports, false positives, new rules, translations and documentation fixes are all welcome. By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Thanks for helping. Mirrora RTL Audit finds right-to-left (Arabic, Persian, Urdu) layout bugs in WordPress themes and plugins. Bug reports, false positives, new rules, translations and documentation fixes are all welcome. By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Set up
 
 You need PHP 7.4 or newer, Composer, and Node (for `npx`). Docker is needed for the local WordPress site.
 
 ```bash
-git clone https://github.com/SunnysApartment/rtl-doctor.git
-cd rtl-doctor
+git clone https://github.com/SunnysApartment/rtl-doctor.git mirrora-rtl-audit
+cd mirrora-rtl-audit
 composer install
 npx @wordpress/env start    # http://localhost:8888  (admin / password)
 ```
@@ -25,16 +25,16 @@ npx @wordpress/env run cli wp language core install ar --activate
 php tests/run.php                                  # rules tests, no WordPress needed
 composer lint                                      # WordPress Coding Standards + PHP compatibility
 composer lint:fix                                  # auto-fix what phpcbf can
-npx @wordpress/env run cli wp plugin check rtl-doctor   # Plugin Check, needs the wp-env site running
+npx @wordpress/env run cli wp plugin check mirrora-rtl-audit   # Plugin Check, needs the wp-env site running
 python3 tests/overlay-check.py                     # page audit test (pip install playwright; playwright install chromium)
-bash bin/build-zip.sh                              # builds dist/rtl-doctor-<version>.zip
+bash bin/build-zip.sh                              # builds dist/mirrora-rtl-audit.zip
 ```
 
 Please run at least `php tests/run.php` and `composer lint` before opening a pull request.
 
 ## Rules every change must follow
 
-- **Prefixes.** Prefix all functions, classes, hooks, options and globals with `rtld_` / `RTLD_`. The text domain is `rtl-doctor`.
+- **Prefixes.** Prefix all functions, classes, hooks, options and globals with `rtld_` / `RTLD_`. The text domain is `mirrora-rtl-audit`.
 - **Translatable strings.** Every user-facing string goes through `__()` and friends in PHP or `wp.i18n` in JavaScript. Add a translator comment to any string with placeholders.
 - **Capability and nonce.** Every action that changes state checks `rtld_current_user_can()` and a nonce (`check_admin_referer`).
 - **Sanitize early, escape late.** Use `sanitize_key`, `wp_unslash` and similar on input; use `esc_html`, `esc_attr`, `esc_url` at the point of output.
@@ -49,7 +49,7 @@ The README has the project layout and the list of what each rule flags.
 ## How to add a new CSS rule
 
 1. Add the check to `RTLD_Rules::check()` in `includes/class-rtld-rules.php`. Give the rule a short id (for example `position-keyword`) and make it produce a suggestion.
-2. Add a label for the id in `RTLD_Admin::rule_label()` (the `rule_labels()` array in `includes/class-rtld-admin.php`). Use `__()` with the `rtl-doctor` text domain.
+2. Add a label for the id in `RTLD_Admin::rule_label()` (the `rule_labels()` array in `includes/class-rtld-admin.php`). Use `__()` with the `mirrora-rtl-audit` text domain.
 3. Add a line that triggers the rule to `tests/fixtures/sample.css`. Add it at the end so existing line numbers do not shift.
 4. Add the expected `line:rule` entry to the `$expected` array in `tests/run.php`, in line order. If the suggestion text matters, add an assertion for it too.
 5. Add a fixture line for the case that must not be flagged (a symmetric pair, an `[dir=rtl]` scope, and so on). False positives cost more trust than missed findings.
@@ -57,10 +57,10 @@ The README has the project layout and the list of what each rule flags.
 
 ## Report a false positive
 
-A false positive is a CSS rule that RTL Doctor flags but that works fine in RTL. Use the "False positive" issue form and include:
+A false positive is a CSS rule that Mirrora RTL Audit flags but that works fine in RTL. Use the "False positive" issue form and include:
 
 - The smallest CSS snippet that still gets flagged. Strip it down to one or two rules.
-- What RTL Doctor reported (rule, suggestion).
+- What Mirrora RTL Audit reported (rule, suggestion).
 - Why it is wrong, for example "this is already scoped by `[dir=ltr]`" or "left and right are set symmetrically".
 - The theme or plugin the CSS came from, with its version if you know it.
 
@@ -68,18 +68,9 @@ If you can add the snippet to `tests/fixtures/sample.css` with the expectation i
 
 ## Translations
 
-All strings use the `rtl-doctor` text domain, and WordPress.org loads translations automatically, so the plugin does not call `load_plugin_textdomain()`. An Arabic translation ships in `languages/` (`rtl-doctor-ar.po`). To add a language, copy `languages/rtl-doctor.pot` to `languages/rtl-doctor-<locale>.po`, translate it, and open a pull request. Open an issue first if you want to avoid duplicate work. Wording fixes to the English source strings are also welcome.
+All strings use the `mirrora-rtl-audit` text domain, and WordPress.org loads translations automatically, so the plugin does not call `load_plugin_textdomain()`. Translations are not bundled with the plugin. Once the plugin is listed, they are managed on translate.wordpress.org, where anyone can contribute a language. Wording fixes to the English source strings are welcome as pull requests.
 
-After changing any string, regenerate the template and the compiled files with the local site running:
-
-```bash
-npx @wordpress/env run cli --env-cwd=wp-content/plugins/rtl-doctor wp i18n make-pot . languages/rtl-doctor.pot --slug=rtl-doctor --exclude=vendor,tests,docs,dist,node_modules,bin
-msgmerge --update --backup=none languages/rtl-doctor-ar.po languages/rtl-doctor.pot
-npx @wordpress/env run cli --env-cwd=wp-content/plugins/rtl-doctor wp i18n make-mo languages
-npx @wordpress/env run cli --env-cwd=wp-content/plugins/rtl-doctor wp i18n make-json languages --no-purge
-```
-
-Do not name a script file so that it ends in `min.js` (for example `admin.js`): `wp i18n make-json` treats that ending as a minified file and writes its translations under the wrong name.
+Do not name a script file so that it ends in `min.js` (for example `admin.js`): the WordPress translation tooling treats that ending as a minified file and files its strings under the wrong name.
 
 ## Commits and pull requests
 
@@ -91,4 +82,4 @@ Do not name a script file so that it ends in `min.js` (for example `admin.js`): 
 
 ## License
 
-RTL Doctor is licensed under GPL-2.0-or-later. By submitting a contribution you agree that it is licensed under GPL-2.0-or-later too.
+Mirrora RTL Audit is licensed under GPL-2.0-or-later. By submitting a contribution you agree that it is licensed under GPL-2.0-or-later too.

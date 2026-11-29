@@ -2,7 +2,7 @@
 /**
  * CSS analysis rules. Pure PHP: no WordPress calls, so it can be unit-tested standalone.
  *
- * @package RTL_Doctor
+ * @package Mirrora_RTL_Audit
  */
 
 defined( 'ABSPATH' ) || exit;

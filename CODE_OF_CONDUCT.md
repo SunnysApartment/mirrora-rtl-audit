@@ -6,7 +6,7 @@ We as members, contributors, and leaders pledge to make participation in our com
 
 We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
 
-RTL Doctor serves people who write and read in many languages and scripts. We expect contributors to be patient with different levels of English and with different technical backgrounds.
+Mirrora RTL Audit serves people who write and read in many languages and scripts. We expect contributors to be patient with different levels of English and with different technical backgrounds.
 
 ## Our Standards
 
@@ -34,7 +34,7 @@ Community leaders have the right and responsibility to remove, edit, or reject c
 
 ## Scope
 
-This Code of Conduct applies within all community spaces, and also applies when an individual is officially representing the community in public spaces. This includes the RTL Doctor GitHub repository: issues, pull requests, discussions, and comments.
+This Code of Conduct applies within all community spaces, and also applies when an individual is officially representing the community in public spaces. This includes the Mirrora RTL Audit GitHub repository: issues, pull requests, discussions, and comments.
 
 ## Enforcement
 

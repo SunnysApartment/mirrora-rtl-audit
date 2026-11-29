@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="RTL Doctor">
-	<description>WordPress Coding Standards for RTL Doctor.</description>
+<ruleset name="Mirrora RTL Audit">
+	<description>WordPress Coding Standards for Mirrora RTL Audit.</description>
 
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
@@ -22,7 +22,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="rtl-doctor"/>
+				<element value="mirrora-rtl-audit"/>
 			</property>
 		</properties>
 	</rule>
