@@ -1,8 +1,8 @@
 <?php
 /**
- * Remove RTL Doctor data on uninstall.
+ * Remove Mirrora RTL Audit data on uninstall.
  *
- * @package RTL_Doctor
+ * @package Mirrora_RTL_Audit
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

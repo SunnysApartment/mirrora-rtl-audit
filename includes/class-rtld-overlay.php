@@ -2,7 +2,7 @@
 /**
  * Front-end audit overlay, forced RTL preview and admin bar menu.
  *
- * @package RTL_Doctor
+ * @package Mirrora_RTL_Audit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -65,7 +65,7 @@ final class RTLD_Overlay {
 	 */
 	public static function handle_toggle() {
 		if ( ! rtld_current_user_can() ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rtl-doctor' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'mirrora-rtl-audit' ), 403 );
 		}
 		check_admin_referer( 'rtld_toggle' );
 
@@ -103,34 +103,34 @@ final class RTLD_Overlay {
 
 		$bar->add_node(
 			array(
-				'id'    => 'rtl-doctor',
-				'title' => esc_html__( 'RTL Doctor', 'rtl-doctor' ) . ( $prefs['force_rtl'] ? ' <span class="rtld-ab-badge">' . esc_html_x( 'RTL', 'admin bar badge', 'rtl-doctor' ) . '</span>' : '' ),
+				'id'    => 'mirrora-rtl-audit',
+				'title' => esc_html__( 'Mirrora RTL Audit', 'mirrora-rtl-audit' ) . ( $prefs['force_rtl'] ? ' <span class="rtld-ab-badge">' . esc_html_x( 'RTL', 'admin bar badge', 'mirrora-rtl-audit' ) . '</span>' : '' ),
 				'href'  => RTLD_Admin::page_url(),
 			)
 		);
 		$bar->add_node(
 			array(
-				'parent' => 'rtl-doctor',
-				'id'     => 'rtl-doctor-overlay',
-				'title'  => $prefs['overlay'] ? esc_html__( 'Hide page audit', 'rtl-doctor' ) : esc_html__( 'Audit this page', 'rtl-doctor' ),
+				'parent' => 'mirrora-rtl-audit',
+				'id'     => 'mirrora-rtl-audit-overlay',
+				'title'  => $prefs['overlay'] ? esc_html__( 'Hide page audit', 'mirrora-rtl-audit' ) : esc_html__( 'Audit this page', 'mirrora-rtl-audit' ),
 				'href'   => esc_url( self::toggle_url( 'overlay', null, $here ) ),
 			)
 		);
 		if ( ! is_rtl() || $prefs['force_rtl'] ) {
 			$bar->add_node(
 				array(
-					'parent' => 'rtl-doctor',
-					'id'     => 'rtl-doctor-force',
-					'title'  => $prefs['force_rtl'] ? esc_html__( 'Turn off RTL preview', 'rtl-doctor' ) : esc_html__( 'Preview site in RTL', 'rtl-doctor' ),
+					'parent' => 'mirrora-rtl-audit',
+					'id'     => 'mirrora-rtl-audit-force',
+					'title'  => $prefs['force_rtl'] ? esc_html__( 'Turn off RTL preview', 'mirrora-rtl-audit' ) : esc_html__( 'Preview site in RTL', 'mirrora-rtl-audit' ),
 					'href'   => esc_url( self::toggle_url( 'force_rtl', null, $here ) ),
 				)
 			);
 		}
 		$bar->add_node(
 			array(
-				'parent' => 'rtl-doctor',
-				'id'     => 'rtl-doctor-report',
-				'title'  => esc_html__( 'CSS scan report', 'rtl-doctor' ),
+				'parent' => 'mirrora-rtl-audit',
+				'id'     => 'mirrora-rtl-audit-report',
+				'title'  => esc_html__( 'CSS scan report', 'mirrora-rtl-audit' ),
 				'href'   => RTLD_Admin::page_url(),
 			)
 		);
@@ -158,7 +158,7 @@ final class RTLD_Overlay {
 				'strategy'  => 'defer',
 			)
 		);
-		wp_set_script_translations( 'rtld-overlay', 'rtl-doctor', RTLD_DIR . 'languages' );
+		wp_set_script_translations( 'rtld-overlay', 'mirrora-rtl-audit' );
 		wp_add_inline_script(
 			'rtld-overlay',
 			'window.rtldOverlay = ' . wp_json_encode(

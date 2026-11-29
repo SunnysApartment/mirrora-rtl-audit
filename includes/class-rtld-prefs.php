@@ -2,7 +2,7 @@
 /**
  * Per-user toggles (overlay, forced RTL preview).
  *
- * @package RTL_Doctor
+ * @package Mirrora_RTL_Audit
  */
 
 defined( 'ABSPATH' ) || exit;

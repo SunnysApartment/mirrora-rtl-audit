@@ -3,12 +3,12 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-SLUG="rtl-doctor"
-VERSION="$(grep -m1 -E '^\s*\*\s*Version:' rtl-doctor.php | awk '{print $NF}')"
-[ -n "$VERSION" ] || { echo "No version found in rtl-doctor.php" >&2; exit 1; }
-grep -q "RTLD_VERSION', '$VERSION'" rtl-doctor.php && grep -q "^Stable tag: $VERSION\$" readme.txt || { echo "Version $VERSION does not match RTLD_VERSION / readme.txt Stable tag" >&2; exit 1; }
+SLUG="mirrora-rtl-audit"
+VERSION="$(grep -m1 -E '^\s*\*\s*Version:' mirrora-rtl-audit.php | awk '{print $NF}')"
+[ -n "$VERSION" ] || { echo "No version found in mirrora-rtl-audit.php" >&2; exit 1; }
+grep -q "RTLD_VERSION', '$VERSION'" mirrora-rtl-audit.php && grep -q "^Stable tag: $VERSION\$" readme.txt || { echo "Version $VERSION does not match RTLD_VERSION / readme.txt Stable tag" >&2; exit 1; }
 BUILD="dist/build"
-OUT="dist/${SLUG}-${VERSION}.zip"
+OUT="dist/${SLUG}.zip"
 
 rm -rf "$BUILD" "$OUT"
 mkdir -p "$BUILD/$SLUG"

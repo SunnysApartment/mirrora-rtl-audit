@@ -1,4 +1,4 @@
-/* RTL Doctor – overlay. Uses logical properties so the panel itself works in both directions. */
+/* Mirrora RTL Audit – overlay. Uses logical properties so the panel itself works in both directions. */
 
 #wpadminbar .rtld-ab-badge {
 	display: inline-block;
@@ -76,6 +76,10 @@
 	font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
 	text-align: start;
 	overflow: hidden;
+}
+
+#rtld-panel.rtld-panel--preview {
+	inset-inline: 16px auto;
 }
 
 #rtld-panel *,

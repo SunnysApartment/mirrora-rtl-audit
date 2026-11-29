@@ -1,7 +1,7 @@
 /**
- * RTL Doctor – front-end page audit.
+ * Mirrora RTL Audit – front-end page audit.
  *
- * Runs only for users with the RTL Doctor capability who turned the audit on.
+ * Runs only for users with the Mirrora RTL Audit capability who turned the audit on.
  * Read-only: inspects the rendered page and draws highlight boxes; never changes page styles.
  */
 ( function () {
@@ -45,43 +45,43 @@
 	const CHECKS = {
 		'text-align': {
 			sev: 'high',
-			label: __( 'Physical text alignment', 'rtl-doctor' ),
-			help: __( 'RTL text is aligned with text-align: left. Use text-align: start.', 'rtl-doctor' ),
+			label: __( 'Physical text alignment', 'mirrora-rtl-audit' ),
+			help: __( 'RTL text is aligned with text-align: left. Use text-align: start.', 'mirrora-rtl-audit' ),
 		},
 		'letter-spacing': {
 			sev: 'high',
-			label: __( 'Letter-spacing on Arabic text', 'rtl-doctor' ),
-			help: __( 'Letter-spacing breaks the joins between Arabic letters. Set letter-spacing: 0 for Arabic.', 'rtl-doctor' ),
+			label: __( 'Letter-spacing on Arabic text', 'mirrora-rtl-audit' ),
+			help: __( 'Letter-spacing breaks the joins between Arabic letters. Set letter-spacing: 0 for Arabic.', 'mirrora-rtl-audit' ),
 		},
 		punctuation: {
 			sev: 'medium',
-			label: __( 'Punctuation on the wrong side', 'rtl-doctor' ),
-			help: __( 'Latin text or a number inside RTL content starts or ends with punctuation (+, ., !), which displays on the wrong side. Add dir="ltr" or wrap it in <bdi>.', 'rtl-doctor' ),
+			label: __( 'Punctuation on the wrong side', 'mirrora-rtl-audit' ),
+			help: __( 'Latin text or a number inside RTL content starts or ends with punctuation (+, ., !), which displays on the wrong side. Add dir="ltr" or wrap it in <bdi>.', 'mirrora-rtl-audit' ),
 		},
 		'input-dir': {
 			sev: 'medium',
-			label: __( 'LTR field shown right-to-left', 'rtl-doctor' ),
-			help: __( 'Email, URL, phone and number fields should have dir="ltr" so what people type displays correctly.', 'rtl-doctor' ),
+			label: __( 'LTR field shown right-to-left', 'mirrora-rtl-audit' ),
+			help: __( 'Email, URL, phone and number fields should have dir="ltr" so what people type displays correctly.', 'mirrora-rtl-audit' ),
 		},
 		icon: {
 			sev: 'medium',
-			label: __( 'Directional icon not mirrored', 'rtl-doctor' ),
-			help: __( 'This arrow or chevron likely points the wrong way in RTL. Mirror it with [dir="rtl"] … { transform: scaleX(-1); } or swap the icon.', 'rtl-doctor' ),
+			label: __( 'Directional icon not mirrored', 'mirrora-rtl-audit' ),
+			help: __( 'This arrow or chevron likely points the wrong way in RTL. Mirror it with [dir="rtl"] … { transform: scaleX(-1); } or swap the icon.', 'mirrora-rtl-audit' ),
 		},
 		'mixed-bidi': {
 			sev: 'low',
-			label: __( 'Mixed-direction text', 'rtl-doctor' ),
-			help: __( 'Arabic and Latin text are mixed next to punctuation, so the order can scramble. Wrap the Latin part in <bdi>.', 'rtl-doctor' ),
+			label: __( 'Mixed-direction text', 'mirrora-rtl-audit' ),
+			help: __( 'Arabic and Latin text are mixed next to punctuation, so the order can scramble. Wrap the Latin part in <bdi>.', 'mirrora-rtl-audit' ),
 		},
 		font: {
 			sev: 'low',
-			label: __( 'Arabic text uses a fallback font', 'rtl-doctor' ),
-			help: __( 'The font stack starts with a Latin-only font and has no Arabic font, so Arabic renders in the system default.', 'rtl-doctor' ),
+			label: __( 'Arabic text uses a fallback font', 'mirrora-rtl-audit' ),
+			help: __( 'The font stack starts with a Latin-only font and has no Arabic font, so Arabic renders in the system default.', 'mirrora-rtl-audit' ),
 		},
 		digits: {
 			sev: 'low',
-			label: __( 'Mixed digit systems', 'rtl-doctor' ),
-			help: __( 'Western (123) and Arabic-Indic (١٢٣) digits are mixed in the same text.', 'rtl-doctor' ),
+			label: __( 'Mixed digit systems', 'mirrora-rtl-audit' ),
+			help: __( 'Western (123) and Arabic-Indic (١٢٣) digits are mixed in the same text.', 'mirrora-rtl-audit' ),
 		},
 	};
 
@@ -329,8 +329,8 @@
 		} );
 
 		const dirNote = state.pageRtl
-			? ( cfg.forcedRtl ? __( 'RTL preview (forced for you only)', 'rtl-doctor' ) : __( 'Page direction: RTL', 'rtl-doctor' ) )
-			: __( 'Page direction: LTR. Turn on “Preview site in RTL” in the admin bar for a full audit.', 'rtl-doctor' );
+			? ( cfg.forcedRtl ? __( 'RTL preview (forced for you only)', 'mirrora-rtl-audit' ) : __( 'Page direction: RTL', 'mirrora-rtl-audit' ) )
+			: __( 'Page direction: LTR. Turn on “Preview site in RTL” in the admin bar for a full audit.', 'mirrora-rtl-audit' );
 
 		const chips = Object.keys( CHECKS )
 			.filter( ( k ) => counts[ k ] )
@@ -374,33 +374,35 @@
 			? el( 'p', {
 				class: 'rtld-note',
 				/* translators: 1: count of Arabic text blocks with Western digits, 2: count with Arabic-Indic digits. */
-				text: sprintf( __( 'Digits in Arabic text: %1$d with Western (123), %2$d with Arabic-Indic (١٢٣).', 'rtl-doctor' ), state.digits.western, state.digits.eastern ),
+				text: sprintf( __( 'Digits in Arabic text: %1$d with Western (123), %2$d with Arabic-Indic (١٢٣).', 'mirrora-rtl-audit' ), state.digits.western, state.digits.eastern ),
 			} )
 			: null;
 
 		const body = state.issues.length
 			? [ el( 'div', { class: 'rtld-chips' }, chips ), list ]
-			: [ el( 'p', { class: 'rtld-ok', text: __( 'No RTL issues found on this page.', 'rtl-doctor' ) } ) ];
+			: [ el( 'p', { class: 'rtld-ok', text: __( 'No RTL issues found on this page.', 'mirrora-rtl-audit' ) } ) ];
 
 		panel = el( 'section', {
 			id: 'rtld-panel',
 			// The panel follows the UI language, so a forced RTL preview of an English site keeps an LTR panel.
 			dir: cfg.isRtl && ! cfg.forcedRtl ? 'rtl' : 'ltr',
+			// In a forced preview the page content starts on the right, so the LTR panel sits on the left, clear of it.
+			class: cfg.forcedRtl ? 'rtld-panel--preview' : '',
 			role: 'region',
-			'aria-label': __( 'RTL Doctor page audit', 'rtl-doctor' ),
+			'aria-label': __( 'Mirrora RTL Audit panel', 'mirrora-rtl-audit' ),
 		}, [
 			el( 'header', { class: 'rtld-head' }, [
-				el( 'strong', { text: __( 'RTL Doctor', 'rtl-doctor' ) } ),
+				el( 'strong', { text: __( 'Mirrora RTL Audit', 'mirrora-rtl-audit' ) } ),
 				el( 'span', {
 					class: 'rtld-total',
 					/* translators: %d: number of issues. */
-					text: sprintf( _n( '%d issue', '%d issues', state.issues.length, 'rtl-doctor' ), state.issues.length ),
+					text: sprintf( _n( '%d issue', '%d issues', state.issues.length, 'mirrora-rtl-audit' ), state.issues.length ),
 				} ),
 				el( 'button', {
 					type: 'button',
 					class: 'rtld-icon-btn',
 					'aria-expanded': 'true',
-					'aria-label': __( 'Collapse', 'rtl-doctor' ),
+					'aria-label': __( 'Collapse', 'mirrora-rtl-audit' ),
 					'data-rtld-key': 'collapse',
 					text: '–',
 					onclick: () => setCollapsed( ! panel.classList.contains( 'is-collapsed' ) ),
@@ -414,14 +416,14 @@
 					? el( 'p', {
 						class: 'rtld-note',
 						/* translators: %d: maximum number of issues listed for each type of issue. */
-						text: sprintf( __( 'Showing the first %d issues of each type.', 'rtl-doctor' ), MAX_PER_CHECK ),
+						text: sprintf( __( 'Showing the first %d issues of each type.', 'mirrora-rtl-audit' ), MAX_PER_CHECK ),
 					} )
 					: null,
 			] ),
 			el( 'footer', { class: 'rtld-foot' }, [
-				el( 'button', { type: 'button', class: 'rtld-btn', 'data-rtld-key': 'rerun', text: __( 'Re-run audit', 'rtl-doctor' ), onclick: run } ),
-				cfg.reportUrl ? el( 'a', { class: 'rtld-btn', href: cfg.reportUrl, text: __( 'CSS scan report', 'rtl-doctor' ) } ) : null,
-				cfg.closeUrl ? el( 'a', { class: 'rtld-btn', href: cfg.closeUrl, text: __( 'Turn off', 'rtl-doctor' ) } ) : null,
+				el( 'button', { type: 'button', class: 'rtld-btn', 'data-rtld-key': 'rerun', text: __( 'Re-run audit', 'mirrora-rtl-audit' ), onclick: run } ),
+				cfg.reportUrl ? el( 'a', { class: 'rtld-btn', href: cfg.reportUrl, text: __( 'CSS scan report', 'mirrora-rtl-audit' ) } ) : null,
+				cfg.closeUrl ? el( 'a', { class: 'rtld-btn', href: cfg.closeUrl, text: __( 'Turn off', 'mirrora-rtl-audit' ) } ) : null,
 			] ),
 		] );
 		panel.addEventListener( 'keydown', ( e ) => {

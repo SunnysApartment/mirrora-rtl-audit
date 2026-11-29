@@ -2,7 +2,7 @@
 /**
  * Collects stylesheets from the active theme and plugins and runs the rules on them.
  *
- * @package RTL_Doctor
+ * @package Mirrora_RTL_Audit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -63,7 +63,7 @@ final class RTLD_Scanner {
 		}
 
 		/**
-		 * Filters the list of sources RTL Doctor scans.
+		 * Filters the list of sources Mirrora RTL Audit scans.
 		 *
 		 * @param array[] $sources Each item: type (theme|plugin|custom), name, dir.
 		 */

@@ -2,7 +2,7 @@
 /**
  * Standalone tests for RTLD_Rules. Run: php tests/run.php
  *
- * @package RTL_Doctor
+ * @package Mirrora_RTL_Audit
  */
 
 define( 'ABSPATH', __DIR__ . '/' );

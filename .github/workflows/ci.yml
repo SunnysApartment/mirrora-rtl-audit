@@ -68,7 +68,7 @@ jobs:
       - run: bash bin/build-zip.sh
       - name: Fail if the zip contains dev files
         run: |
-          zip=$(ls dist/rtl-doctor-*.zip)
+          zip=$(ls dist/mirrora-rtl-audit.zip)
           unzip -Z1 "$zip" > zip-list.txt
           if grep -E '(^|/)(tests|docs|vendor|bin|dist|node_modules|\.github)/|(^|/)(composer\.(json|lock)|phpcs\.xml\.dist)$|(^|/)\.[^/]' zip-list.txt; then
             echo "::error::Dev files found in $zip (listed above)"
@@ -77,6 +77,6 @@ jobs:
           echo "Zip is clean: $(wc -l < zip-list.txt) entries"
       - uses: actions/upload-artifact@v7
         with:
-          name: rtl-doctor-zip
-          path: dist/rtl-doctor-*.zip
+          name: mirrora-rtl-audit-zip
+          path: dist/mirrora-rtl-audit.zip
           if-no-files-found: error
