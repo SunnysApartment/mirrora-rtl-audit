@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Mirrora RTL Audit
- * Plugin URI:        https://github.com/SunnysApartment/rtl-doctor
+ * Plugin URI:        https://github.com/SunnysApartment/mirrora-rtl-audit
  * Description:       Finds right-to-left layout bugs. Scans your theme and plugins for physical left/right CSS, suggests logical-property fixes, and audits live pages for bidi, font and icon problems.
  * Version:           0.1.1
  * Requires at least: 6.3

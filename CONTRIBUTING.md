@@ -7,7 +7,7 @@ Thanks for helping. Mirrora RTL Audit finds right-to-left (Arabic, Persian, Urdu
 You need PHP 7.4 or newer, Composer, and Node (for `npx`). Docker is needed for the local WordPress site.
 
 ```bash
-git clone https://github.com/SunnysApartment/rtl-doctor.git mirrora-rtl-audit
+git clone https://github.com/SunnysApartment/mirrora-rtl-audit.git
 cd mirrora-rtl-audit
 composer install
 npx @wordpress/env start    # http://localhost:8888  (admin / password)

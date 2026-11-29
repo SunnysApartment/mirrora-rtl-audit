@@ -2,7 +2,7 @@
 
 Finds right-to-left layout bugs in WordPress themes and plugins and shows you the exact CSS fix.
 
-[![CI](https://github.com/SunnysApartment/rtl-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/SunnysApartment/rtl-doctor/actions/workflows/ci.yml)
+[![CI](https://github.com/SunnysApartment/mirrora-rtl-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/SunnysApartment/mirrora-rtl-audit/actions/workflows/ci.yml)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 ![Requires WordPress 6.3+](https://img.shields.io/badge/WordPress-6.3%2B-21759b.svg)
 ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)
