@@ -3,6 +3,7 @@
 Finds right-to-left layout bugs in WordPress themes and plugins and shows you the exact CSS fix.
 
 [![CI](https://github.com/SunnysApartment/mirrora-rtl-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/SunnysApartment/mirrora-rtl-audit/actions/workflows/ci.yml)
+[![WordPress.org plugin](https://img.shields.io/wordpress/plugin/v/mirrora-rtl-audit.svg?label=WordPress.org)](https://wordpress.org/plugins/mirrora-rtl-audit/)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 ![Requires WordPress 6.3+](https://img.shields.io/badge/WordPress-6.3%2B-21759b.svg)
 ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)
@@ -69,7 +70,11 @@ Other rule ids: `border`, `radius`, `scroll`, `clear`, `direction`.
 
 ## Installation
 
-Mirrora RTL Audit is not on wordpress.org yet. Either:
+Mirrora RTL Audit is in the WordPress.org plugin directory: https://wordpress.org/plugins/mirrora-rtl-audit/
+
+- In your WordPress admin, go to Plugins → Add New, search for "Mirrora RTL Audit", then install and activate it.
+
+Other ways:
 
 - Download the release zip from the GitHub Releases page and upload it at Plugins → Add New → Upload Plugin, or
 - Build the zip yourself: `bash bin/build-zip.sh` writes `dist/mirrora-rtl-audit.zip`.

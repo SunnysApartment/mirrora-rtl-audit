@@ -68,7 +68,7 @@ If you can add the snippet to `tests/fixtures/sample.css` with the expectation i
 
 ## Translations
 
-All strings use the `mirrora-rtl-audit` text domain, and WordPress.org loads translations automatically, so the plugin does not call `load_plugin_textdomain()`. Translations are not bundled with the plugin. Once the plugin is listed, they are managed on translate.wordpress.org, where anyone can contribute a language. Wording fixes to the English source strings are welcome as pull requests.
+All strings use the `mirrora-rtl-audit` text domain, and WordPress.org loads translations automatically, so the plugin does not call `load_plugin_textdomain()`. Translations are not bundled with the plugin. They are managed on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/mirrora-rtl-audit/), where anyone can contribute a language. Wording fixes to the English source strings are welcome as pull requests.
 
 Do not name a script file so that it ends in `min.js` (for example `admin.js`): the WordPress translation tooling treats that ending as a minified file and files its strings under the wrong name.
 
